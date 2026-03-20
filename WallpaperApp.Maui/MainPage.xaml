@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WallpaperApp.Maui.MainPage">
+
+    <Grid Padding="0" RowSpacing="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <VerticalStackLayout Grid.Row="0" Spacing="15">
+            <Label 
+                Text="Wallpaper Search"
+                FontSize="24"
+                HorizontalOptions="Center" />
+
+            <Entry 
+                Placeholder="Search wallpapers..."
+                Text="{Binding SearchQuery}"
+                ReturnType="Search"
+                ReturnCommand="{Binding SearchCommand}" />
+
+            <Button 
+                Text="Search"
+                Command="{Binding SearchCommand}" />
+        </VerticalStackLayout>
+
+            <CollectionView
+            x:Name="WallpapersCollectionView"
+            Grid.Row="1"
+            ItemsSource="{Binding Wallpapers}"
+            SelectionMode="Single"
+            SelectionChanged="OnSelectionChanged"
+            RemainingItemsThreshold="5"
+            RemainingItemsThresholdReached="OnRemainingItemsThresholdReached"
+            VerticalOptions="FillAndExpand">
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="5" Margin="5" HasShadow="False" BackgroundColor="Transparent">
+                        <Grid>
+                            <Image Source="{Binding ImageUrl}" Aspect="AspectFit" HeightRequest="150" />
+
+                            <Image x:Name="HeartOverlay"
+                                   WidthRequest="28" HeightRequest="28"
+                                   HorizontalOptions="End" VerticalOptions="End"
+                                   Margin="6"
+                                   Opacity="0.8">
+                                <Image.Triggers>
+                                    <DataTrigger TargetType="Image" Binding="{Binding IsLiked}" Value="True">
+                                        <Setter Property="Source" Value="heart_filled.svg" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Image" Binding="{Binding IsLiked}" Value="False">
+                                        <Setter Property="Source" Value="heart_outline.svg" />
+                                    </DataTrigger>
+                                </Image.Triggers>
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference WallpapersCollectionView}, Path=BindingContext.ToggleLikeCommand}" CommandParameter="{Binding .}"/>
+                                </Image.GestureRecognizers>
+                            </Image>
+
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnItemTapped" NumberOfTapsRequired="1" />
+                            </Frame.GestureRecognizers>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </Grid>
+</ContentPage>

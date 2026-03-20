@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="../WallpaperApp.Application/WallpaperApp.Application.csproj" />
+  <Project Path="../WallpaperApp.Contracts/WallpaperApp.Contracts.csproj" />
+  <Project Path="../WallpaperApp.Domain/WallpaperApp.Domain.csproj" />
+  <Project Path="../WallpaperApp.Infrastructure/WallpaperApp.Infrastructure.csproj" />
+  <Project Path="WallpaperApp.Maui.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WallpaperApp.Maui.Pages.BrowsePage"
+    Title="Browse">
+
+    <CollectionView
+        x:Name="BrowseCollectionView"
+        ItemsSource="{Binding Wallpapers}"
+        RemainingItemsThreshold="3"
+        RemainingItemsThresholdReached="OnRemainingItemsThresholdReached"
+        SelectionMode="Single"
+        SelectionChanged="OnSelectionChanged">
+
+        <CollectionView.ItemsLayout>
+            <GridItemsLayout Orientation="Vertical" Span="2" />
+        </CollectionView.ItemsLayout>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <Frame Padding="5" Margin="5" HasShadow="False" BackgroundColor="Transparent">
+                    <Grid>
+                        <Image Source="{Binding ImageUrl}" Aspect="AspectFit" HeightRequest="150" />
+
+                        <!-- Heart overlay bottom-right -->
+                        <Image x:Name="HeartOverlay"
+                               Source="heart_outline.svg"
+                               WidthRequest="28" HeightRequest="28"
+                               HorizontalOptions="End" VerticalOptions="End"
+                               Margin="6"
+                               Opacity="0.8">
+                            <Image.Triggers>
+                                <DataTrigger TargetType="Image" Binding="{Binding IsLiked}" Value="True">
+                                    <Setter Property="Source" Value="heart_filled.svg" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Image" Binding="{Binding IsLiked}" Value="False">
+                                    <Setter Property="Source" Value="heart_outline.svg" />
+                                </DataTrigger>
+                            </Image.Triggers>
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHeartTapped" NumberOfTapsRequired="1" />
+                            </Image.GestureRecognizers>
+                        </Image>
+
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnItemTapped" NumberOfTapsRequired="1" />
+                        </Frame.GestureRecognizers>
+                    </Grid>
+                </Frame>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+
+</ContentPage>

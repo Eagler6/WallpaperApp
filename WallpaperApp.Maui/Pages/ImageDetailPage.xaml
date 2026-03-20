@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="WallpaperApp.Maui.Pages.ImageDetailPage"
+    Title="Wallpaper">
+
+    <Grid x:Name="RootGrid" Padding="10" RowSpacing="10" BackgroundColor="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+
+        <ScrollView Grid.Row="0" Orientation="Vertical">
+            <VerticalStackLayout Spacing="10">
+        <Grid x:Name="ImageContainer" HorizontalOptions="Fill" VerticalOptions="Fill">
+                    <Image x:Name="DetailImage"
+                           Source="{Binding ImageUrl}"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Start" />
+
+                    <!-- Heart overlay top-right to like/unlike the image -->
+                    <Image x:Name="DetailHeart"
+                           WidthRequest="36" HeightRequest="36"
+                           HorizontalOptions="End" VerticalOptions="Start"
+                           Margin="8" Opacity="0.9">
+                        <Image.Triggers>
+                            <DataTrigger TargetType="Image" Binding="{Binding IsLiked}" Value="True">
+                                <Setter Property="Source" Value="heart_filled.svg" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Image" Binding="{Binding IsLiked}" Value="False">
+                                <Setter Property="Source" Value="heart_outline.svg" />
+                            </DataTrigger>
+                        </Image.Triggers>
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnDetailHeartTapped" NumberOfTapsRequired="1" />
+                        </Image.GestureRecognizers>
+                    </Image>
+                    <Grid.GestureRecognizers>
+                        <PinchGestureRecognizer PinchUpdated="OnImagePinchUpdated" />
+                    </Grid.GestureRecognizers>
+                </Grid>
+
+                <Frame Padding="10" Margin="0" BackgroundColor="Transparent">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Details" FontAttributes="Bold" />
+                        <Label Text="{Binding Width, StringFormat='Width: {0}'}" />
+                        <Label Text="{Binding Height, StringFormat='Height: {0}'}" />
+                        <Label Text="{Binding Likes, StringFormat='Likes: {0}'}" />
+                    </VerticalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="10" HorizontalOptions="Center">
+            <Button Text="Download" Clicked="OnDownloadClicked" />
+            <Button Text="Set as Background" Clicked="OnSetAsBackgroundClicked" />
+            <Button Text="Close" Clicked="OnCloseClicked" />
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>
